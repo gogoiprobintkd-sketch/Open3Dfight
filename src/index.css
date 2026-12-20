@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-hud: "Barlow Condensed", "DM Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --accent-amber: #f59e0b;
+  --accent-gold: #fbbf24;
+  --accent-crimson: #dc2626;
+  --accent-sky: #38bdf8;
+  --bg-obsidian: #0e0c14;
+  --surface-stone: rgba(20, 17, 28, 0.88);
+  --border-brass: rgba(245, 190, 95, 0.28);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background-color: var(--bg-obsidian);
+  color: #f5efe6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hud {
+  font-family: var(--font-hud);
+}
+
+@keyframes banner-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.38) translateY(8px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.96) translateY(0);
+  }
+  35% {
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-banner-pop {
+  animation: banner-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes damage-flash {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-damage-flash {
+  animation: damage-flash 220ms ease-out both;
+}
+
+/* Sharp diagonal arcade health bars without rounded slop */
+.hud-skew-left {
+  transform: skewX(-12deg);
+}
+
+.hud-skew-right {
+  transform: skewX(12deg);
+}
+
+.hud-unskew-left {
+  transform: skewX(12deg);
+}
+
+.hud-unskew-right {
+  transform: skewX(-12deg);
+}
+
+/* Accessible focus rings */
+button:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Keyboard cap style */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.65rem;
+  padding: 0 0.4rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: #f8f3ea;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 190, 95, 0.34);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+/* Carved-stone title with warm gold edge */
+.title-carved {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #d9cfc1;
+  background-image: linear-gradient(
+    180deg,
+    #fff3cf 0%,
+    #e6d4b3 32%,
+    #a89780 62%,
+    #6c5d4c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(217, 155, 42, 0.72))
+    drop-shadow(0 6px 0 rgba(18, 12, 8, 0.92))
+    drop-shadow(0 16px 28px rgba(0, 0, 0, 0.82));
+}
+
+@keyframes title-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) translateY(-18px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.96) translateY(3px);
+  }
+  78% {
+    transform: scale(1.02) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-title-slam {
+  animation: title-slam 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes menu-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-fade-up {
+  animation: menu-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.title-menu-active {
+  color: #fde68a;
+  text-shadow: 0 0 18px rgba(245, 158, 11, 0.75), 0 2px 8px rgba(0, 0, 0, 0.9);
+  border-color: rgba(251, 191, 36, 0.85);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.24) 0%, rgba(20, 14, 18, 0.86) 100%);
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-title-slam,
+  .animate-menu-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .title-menu-active {
+    transform: none !important;
+  }
+}
+
